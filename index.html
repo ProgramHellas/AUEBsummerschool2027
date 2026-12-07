@@ -1012,7 +1012,7 @@
     </div>
     <button type="button" class="dialog-close" data-close-application aria-label="Close application form">&times;</button>
   </div>
-  <form class="application-form" id="applicationForm" action="https://formsubmit.co/dianajzhong@gmail.com" method="POST" target="_blank" rel="noopener">
+  <form class="application-form" id="applicationForm" action="https://formsubmit.co/dianajzhong@gmail.com" method="POST" target="applicationSubmissionFrame">
     <input type="hidden" name="_subject" value="Heritage Management Summer School 2027 application">
     <label for="applicantName">Name</label>
     <input id="applicantName" name="name" autocomplete="name" required>
@@ -1023,6 +1023,7 @@
     <button type="submit" class="btn btn-primary">Submit</button>
     <p class="form-status" role="status" aria-live="polite"></p>
   </form>
+  <iframe id="applicationSubmissionFrame" name="applicationSubmissionFrame" title="Application submission response" hidden></iframe>
 </dialog>
 
 <script>
@@ -1135,6 +1136,16 @@
   const applicationDialog = document.getElementById('applicationDialog');
   const applicationForm = document.getElementById('applicationForm');
   const applicationStatus = applicationForm.querySelector('[role="status"]');
+  const applicationSubmitButton = applicationForm.querySelector('button[type="submit"]');
+  let applicationSubmissionPending = false;
+  let applicationSubmissionTimeout;
+  document.getElementById('applicationSubmissionFrame').addEventListener('load', () => {
+    if (!applicationSubmissionPending) return;
+    applicationSubmissionPending = false;
+    clearTimeout(applicationSubmissionTimeout);
+    applicationSubmitButton.disabled = false;
+    applicationStatus.textContent = 'FormSubmit responded. Please check with the recipient to confirm delivery.';
+  });
   document.querySelectorAll('[data-open-application]').forEach(button => {
     button.addEventListener('click', () => {
       applicationStatus.textContent = '';
@@ -1146,8 +1157,22 @@
   applicationDialog.addEventListener('click', (event) => {
     if (event.target === applicationDialog) applicationDialog.close();
   });
-  applicationForm.addEventListener('submit', () => {
-    applicationStatus.textContent = 'FormSubmit is opening in a new tab. Check its response to confirm your submission.';
+  applicationForm.addEventListener('submit', (event) => {
+    if (applicationSubmissionPending) {
+      event.preventDefault();
+      return;
+    }
+
+    applicationSubmissionPending = true;
+    applicationSubmitButton.disabled = true;
+    applicationStatus.dataset.state = 'pending';
+    applicationStatus.textContent = 'Submitting your application...';
+    applicationSubmissionTimeout = setTimeout(() => {
+      applicationSubmissionPending = false;
+      applicationSubmitButton.disabled = false;
+      applicationStatus.dataset.state = 'error';
+      applicationStatus.textContent = 'No response received. Please try again or email heritage.summerschool@aueb.gr.';
+    }, 20000);
   });
 
   /* ========== Smooth anchor offset ========== */
