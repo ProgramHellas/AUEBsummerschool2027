@@ -1012,7 +1012,7 @@
     </div>
     <button type="button" class="dialog-close" data-close-application aria-label="Close application form">&times;</button>
   </div>
-  <form class="application-form" id="applicationForm" action="https://formsubmit.co/ajax/dianajzhong@aueb.gr" method="POST">
+  <form class="application-form" id="applicationForm" action="https://formsubmit.co/dianajzhong@aueb.gr" method="POST" target="_blank" rel="noopener">
     <input type="hidden" name="_subject" value="Heritage Management Summer School 2027 application">
     <label for="applicantName">Name</label>
     <input id="applicantName" name="name" autocomplete="name" required>
@@ -1146,37 +1146,8 @@
   applicationDialog.addEventListener('click', (event) => {
     if (event.target === applicationDialog) applicationDialog.close();
   });
-  applicationForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const submitButton = applicationForm.querySelector('[type="submit"]');
-    submitButton.disabled = true;
-    submitButton.textContent = 'Submitting...';
-    applicationStatus.textContent = '';
-    applicationStatus.removeAttribute('data-state');
-    try {
-      const response = await fetch(applicationForm.action, {
-        method: 'POST',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(Object.fromEntries(new FormData(applicationForm)))
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || String(result.success).toLowerCase() !== 'true') {
-        throw new Error(result.message || `Submission service returned HTTP ${response.status}.`);
-      }
-      applicationForm.reset();
-      applicationStatus.dataset.state = 'success';
-      applicationStatus.textContent = 'Your application message was submitted successfully.';
-    } catch (error) {
-      applicationStatus.dataset.state = 'error';
-      const reason = error instanceof Error ? error.message : 'Unknown submission error.';
-      applicationStatus.textContent = `We could not submit your message: ${reason} You can also email dianajzhong@aueb.gr.`;
-    } finally {
-      submitButton.disabled = false;
-      submitButton.textContent = 'Submit';
-    }
+  applicationForm.addEventListener('submit', () => {
+    applicationStatus.textContent = 'The submission page is opening in a new tab.';
   });
 
   /* ========== Smooth anchor offset ========== */
