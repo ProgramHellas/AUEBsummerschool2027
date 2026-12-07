@@ -1012,7 +1012,7 @@
     </div>
     <button type="button" class="dialog-close" data-close-application aria-label="Close application form">&times;</button>
   </div>
-  <form class="application-form" id="applicationForm" action="https://formsubmit.co/dianajzhong@aueb.gr" method="POST" target="_blank" rel="noopener">
+  <form class="application-form" id="applicationForm" action="https://formsubmit.co/dianajzhong@gmail.com" method="POST">
     <input type="hidden" name="_subject" value="Heritage Management Summer School 2027 application">
     <label for="applicantName">Name</label>
     <input id="applicantName" name="name" autocomplete="name" required>
@@ -1146,10 +1146,36 @@
   applicationDialog.addEventListener('click', (event) => {
     if (event.target === applicationDialog) applicationDialog.close();
   });
-  applicationForm.addEventListener('submit', () => {
-    applicationStatus.textContent = '';
-    applicationStatus.removeAttribute('data-state');
-    applicationStatus.textContent = 'The submission page is opening in a new tab.';
+  applicationForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submitButton = applicationForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    applicationStatus.dataset.state = 'pending';
+    applicationStatus.textContent = 'Submitting your application...';
+
+    try {
+      const endpoint = applicationForm.action.replace('://formsubmit.co/', '://formsubmit.co/ajax/');
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: new FormData(applicationForm),
+        headers: { Accept: 'application/json' }
+      });
+      const result = await response.json();
+      if (!response.ok || (result.success !== true && result.success !== 'true')) {
+        throw new Error(result.message || 'The form service rejected the submission.');
+      }
+
+      applicationStatus.dataset.state = 'success';
+      applicationStatus.textContent = 'Your application was submitted successfully.';
+      applicationForm.reset();
+    } catch (error) {
+      applicationStatus.dataset.state = 'error';
+      applicationStatus.textContent = error instanceof Error
+        ? `Unable to submit your application: ${error.message}`
+        : 'Unable to submit your application. Please try again or email heritage.summerschool@aueb.gr.';
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 
   /* ========== Smooth anchor offset ========== */
