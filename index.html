@@ -231,6 +231,12 @@
     border-radius: 50%; background: transparent; color: var(--ink); font-size: 1.4rem;
     line-height: 1; cursor: pointer;
   }
+  .application-notice {
+    margin-bottom: 20px; padding: 14px 16px; border: 1px solid var(--gold);
+    border-radius: 10px; color: var(--ink); background: rgba(212,168,67,0.1);
+    font-size: 0.92rem; line-height: 1.5;
+  }
+  .application-notice a { color: var(--gold-soft); font-weight: 700; }
   .application-form { display: grid; gap: 16px; }
   .application-form label { display: grid; gap: 7px; color: var(--ink); font-size: 0.9rem; font-weight: 600; }
   .application-form input, .application-form textarea {
@@ -1007,10 +1013,11 @@
   <div class="dialog-head">
     <div>
       <h2 id="applicationTitle">Apply for the Summer School</h2>
-      <p class="dialog-note">Submit your details to heritage.summerschool@aueb.gr. First-time setup requires the recipient to verify the address with FormSubmit.</p>
+      <p class="dialog-note">Share your interest in the Summer School.</p>
     </div>
     <button type="button" class="dialog-close" data-close-application aria-label="Close application form">&times;</button>
   </div>
+  <p class="application-notice" role="note">For now, please send us your interest by email at <a href="mailto:heritage.summerschool@aueb.gr">heritage.summerschool@aueb.gr</a> while we resolve the application form issue. The form below may not be monitored.</p>
   <form class="application-form" id="applicationForm" action="https://formsubmit.co/heritage.summerschool@aueb.gr" method="POST" target="applicationSubmissionFrame">
     <input type="hidden" name="_subject" value="Heritage Management Summer School 2027 application">
     <label for="applicantName">Name</label>
