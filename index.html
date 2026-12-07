@@ -1156,19 +1156,23 @@
     try {
       const response = await fetch(applicationForm.action, {
         method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new URLSearchParams(new FormData(applicationForm))
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(Object.fromEntries(new FormData(applicationForm)))
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok || String(result.success).toLowerCase() !== 'true') {
-        throw new Error(result.message || 'Submission failed');
+        throw new Error(result.message || `Submission service returned HTTP ${response.status}.`);
       }
       applicationForm.reset();
       applicationStatus.dataset.state = 'success';
       applicationStatus.textContent = 'Your application message was submitted successfully.';
     } catch (error) {
       applicationStatus.dataset.state = 'error';
-      applicationStatus.textContent = 'We could not submit your message. Please try again.';
+      const reason = error instanceof Error ? error.message : 'Unknown submission error.';
+      applicationStatus.textContent = `We could not submit your message: ${reason} You can also email dianajzhong@aueb.gr.`;
     } finally {
       submitButton.disabled = false;
       submitButton.textContent = 'Submit';
