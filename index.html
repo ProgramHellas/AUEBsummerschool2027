@@ -334,23 +334,21 @@
     opacity: 0.3; filter: saturate(0.78) contrast(1.04); pointer-events: none;
   }
   .org-left > :not(.facade-image) { position: relative; z-index: 1; }
+  .org-card.org-right { width: 100%; max-width: 1080px; justify-self: center; }
   .org-right .distinctive-collage {
     position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
   }
   .org-right .distinctive-collage img {
-    position: absolute; display: block; width: 44%; aspect-ratio: 4 / 3;
+    position: absolute; display: block; width: 23%; height: 86%;
     object-fit: cover; opacity: 0.2; border-radius: 12px;
     filter: saturate(0.72) contrast(1.05);
     box-shadow: 0 10px 24px rgba(0,0,0,0.22);
   }
   .org-right .distinctive-collage img:nth-child(1) {
-    top: 3%; right: 5%; transform: rotate(2deg);
+    top: 7%; left: 2%; transform: rotate(-1.5deg);
   }
   .org-right .distinctive-collage img:nth-child(2) {
-    top: 39%; left: 4%; transform: rotate(-2deg);
-  }
-  .org-right .distinctive-collage img:nth-child(3) {
-    right: 5%; bottom: 3%; transform: rotate(1.5deg);
+    top: 7%; right: 2%; transform: rotate(1.5deg);
   }
   .org-right > :not(.distinctive-collage) { position: relative; z-index: 1; }
 
@@ -692,9 +690,12 @@
   @keyframes logoPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 
   .hl-list { list-style: none; margin-top: 22px; display: grid; gap: 12px; }
+  .org-right .hl-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
   .hl-in { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.035); border: 1px solid var(--glass-border); position: relative; overflow: hidden; transition: transform .3s ease, border-color .3s ease, background .3s ease; }
-  .org-right .hl-in { flex-direction: column; align-items: center; text-align: center; }
+  .org-right .hl-in { min-height: 230px; height: 100%; flex-direction: column; align-items: center; gap: 10px; padding: 14px 10px; text-align: center; }
   .org-right .hl-txt { width: 100%; align-items: center; }
+  .org-right .hl-txt strong { font-size: 0.88rem; line-height: 1.3; }
+  .org-right .hl-txt span { font-size: 0.76rem; line-height: 1.4; }
   .hl-in::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--gold), var(--amber)); transform: scaleY(0); transform-origin: top; transition: transform .4s ease; }
   .hl-in:hover { transform: translateX(6px); border-color: var(--line); background: rgba(255,255,255,0.06); }
   .hl-in:hover::before { transform: scaleY(1); }
@@ -706,6 +707,15 @@
 
   @media (prefers-reduced-motion: reduce) { .support .support-logo { animation: none; } }
   @media (max-width: 900px) { .lx-grid.four { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .org-right .hl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .org-right .hl-txt strong { font-size: 0.96rem; }
+    .org-right .hl-txt span { font-size: 0.84rem; }
+  }
+  @media (max-width: 560px) {
+    .org-right .hl-list { grid-template-columns: 1fr; }
+    .org-right .hl-in { min-height: 0; }
+  }
 </style>
 </head>
 <body>
@@ -788,7 +798,6 @@
       <div class="org-card org-right reveal">
         <div class="distinctive-collage" aria-hidden="true">
           <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/31_46825641494_o.jpg" alt="">
-          <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/day-2_32642418077_o.jpg" alt="">
           <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/day-1_33707974318_o.jpg" alt="">
         </div>
         <h3>What Makes This Programme Distinctive?</h3>
