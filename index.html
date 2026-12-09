@@ -328,28 +328,27 @@
     display: inline-block; margin-top: 16px; font-size: 0.78rem;
     color: var(--gold-soft); font-weight: 600; letter-spacing: 0.5px;
   }
-  .org-card.org-left { width: 100%; max-width: 920px; justify-self: center; aspect-ratio: 1697 / 927; min-height: 360px; }
+  .org-card.org-left { min-height: 400px; }
   .org-card .facade-image {
     position: absolute; inset: 0; z-index: 0; display: block;
-    width: 100%; height: 100%; object-fit: contain; object-position: center;
+    width: 100%; height: 100%; object-fit: cover; object-position: center 55%;
     opacity: 0.3; filter: saturate(0.78) contrast(1.04); pointer-events: none;
   }
   .org-left > :not(.facade-image) { position: relative; z-index: 1; }
-  .org-card.org-right { width: 100%; max-width: 920px; justify-self: center; }
   .org-right .distinctive-collage {
     position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
   }
   .org-right .distinctive-collage img {
-    position: absolute; top: 50%; display: block; width: 48%; height: auto;
-    object-fit: contain; opacity: 0.2; border-radius: 12px;
+    position: absolute; top: 50%; display: block; width: 48%; height: 86%;
+    object-fit: cover; object-position: center; opacity: 0.2; border-radius: 12px;
     filter: saturate(0.72) contrast(1.05);
     box-shadow: 0 10px 24px rgba(0,0,0,0.22);
   }
   .org-right .distinctive-collage img:nth-child(1) {
-    left: 1%; transform: translateY(-50%) rotate(-1deg);
+    left: 1%; transform: translateY(-50%);
   }
   .org-right .distinctive-collage img:nth-child(2) {
-    right: 1%; transform: translateY(-50%) rotate(1deg);
+    right: 1%; transform: translateY(-50%);
   }
   .org-right > :not(.distinctive-collage) { position: relative; z-index: 1; }
 
