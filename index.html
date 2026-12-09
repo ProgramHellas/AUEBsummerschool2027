@@ -163,6 +163,7 @@
     display: block; width: auto; max-width: 108px; height: 54px;
     object-fit: contain;
   }
+  .hero .partner-logos .aueb-logo { max-width: 324px; height: 162px; }
   .hero h1 {
     font-family: var(--serif);
     font-size: clamp(2.6rem, 6.5vw, 5.6rem);
@@ -574,8 +575,9 @@
     section { padding: 80px 0; }
     .hero .topline { flex-wrap: wrap; gap: 14px; }
     .hero .eyebrow { font-size: 0.68rem; letter-spacing: 1px; }
-    .hero .partner-logos { margin-left: auto; }
+    .hero .partner-logos { margin-left: auto; max-width: 100%; flex-wrap: wrap; justify-content: flex-end; }
     .hero .partner-logos img { max-width: 88px; height: 44px; }
+    .hero .partner-logos .aueb-logo { max-width: min(264px, calc(100vw - 120px)); height: 132px; }
   }
 
   /* ===== added for the updated programme content ===== */
@@ -683,7 +685,7 @@
       <span class="eyebrow">✦ AUEB &nbsp;×&nbsp; Business Confucius Institute at Athens &nbsp;✦&nbsp; Athens</span>
       <div class="partner-logos">
         <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/Confucious_Institute_logo.svg" alt="Business Confucius Institute at Athens logo">
-        <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/AUEB-LOGO.png" alt="Athens University of Economics and Business logo">
+        <img class="aueb-logo" src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/AUEB-LOGO.png" alt="Athens University of Economics and Business logo">
       </div>
     </div>
     <h1>Heritage Management<br><span class="amp">Summer</span> School 2027</h1>
