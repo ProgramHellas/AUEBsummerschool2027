@@ -236,21 +236,6 @@
     border-radius: 10px; color: var(--ink); background: rgba(212,168,67,0.1);
     font-size: 0.92rem; line-height: 1.5;
   }
-  .application-notice a { color: var(--gold-soft); font-weight: 700; }
-  .application-form { display: grid; gap: 16px; }
-  .application-form label { display: grid; gap: 7px; color: var(--ink); font-size: 0.9rem; font-weight: 600; }
-  .application-form input, .application-form textarea {
-    width: 100%; padding: 12px 14px; border: 1px solid var(--glass-border);
-    border-radius: 8px; background: var(--bg-0); color: var(--ink);
-    font: inherit; font-weight: 400;
-  }
-  .application-form textarea { min-height: 130px; resize: vertical; }
-  .application-form input:focus, .application-form textarea:focus {
-    outline: 2px solid var(--gold); outline-offset: 2px;
-  }
-  .application-form .btn { justify-self: start; margin-top: 4px; }
-  .application-form .form-status { min-height: 1.5em; color: var(--ink-dim); font-size: 0.9rem; }
-  .application-form .form-status[data-state="error"] { color: #ffb4a9; }
   @media (max-width: 560px) { .application-dialog { padding: 24px; } }
 
   /* scroll indicator */
@@ -990,24 +975,12 @@
 <dialog class="application-dialog" id="applicationDialog" aria-labelledby="applicationTitle">
   <div class="dialog-head">
     <div>
-      <h2 id="applicationTitle">Apply for the Summer School</h2>
-      <p class="dialog-note">Share your interest in the Summer School.</p>
+      <h2 id="applicationTitle">Application Form</h2>
     </div>
     <button type="button" class="dialog-close" data-close-application aria-label="Close application form">&times;</button>
   </div>
-  <p class="application-notice" role="note">For now, please send us your interest by email at <a href="mailto:heritage.summerschool@aueb.gr">heritage.summerschool@aueb.gr</a> while we resolve the application form issue. The form below may not be monitored.</p>
-  <form class="application-form" id="applicationForm" action="https://formsubmit.co/heritage.summerschool@aueb.gr" method="POST" target="applicationSubmissionFrame">
-    <input type="hidden" name="_subject" value="Heritage Management Summer School 2027 application">
-    <label for="applicantName">Name</label>
-    <input id="applicantName" name="name" autocomplete="name" required>
-    <label for="applicantEmail">Email</label>
-    <input id="applicantEmail" name="email" type="email" autocomplete="email" required>
-    <label for="applicationMessage">Message</label>
-    <textarea id="applicationMessage" name="message" required></textarea>
-    <button type="submit" class="btn btn-primary">Submit</button>
-    <p class="form-status" role="status" aria-live="polite"></p>
-  </form>
-  <iframe id="applicationSubmissionFrame" name="applicationSubmissionFrame" title="Application submission response" hidden></iframe>
+  <p class="application-notice" role="note">Please download and complete the application form, and return it to heritage.summerschool@aueb.gr</p>
+  <a class="btn btn-primary" href="https://github.com/ProgramHellas/AUEBsummerschool2027/blob/main/Heritage_Summer_School_2027_Application_Form.pdf?raw=1" target="_blank" rel="noopener">Download the Application Form</a>
 </dialog>
 
 <script>
@@ -1116,47 +1089,16 @@
     }
   });
 
-  /* ========== Application form ========== */
+  /* ========== Application dialog ========== */
   const applicationDialog = document.getElementById('applicationDialog');
-  const applicationForm = document.getElementById('applicationForm');
-  const applicationStatus = applicationForm.querySelector('[role="status"]');
-  const applicationSubmitButton = applicationForm.querySelector('button[type="submit"]');
-  let applicationSubmissionPending = false;
-  let applicationSubmissionTimeout;
-  document.getElementById('applicationSubmissionFrame').addEventListener('load', () => {
-    if (!applicationSubmissionPending) return;
-    applicationSubmissionPending = false;
-    clearTimeout(applicationSubmissionTimeout);
-    applicationSubmitButton.disabled = false;
-    applicationStatus.textContent = 'FormSubmit returned a response, but email delivery is not confirmed. If this is the first submission, the recipient must verify the address using FormSubmit’s verification email.';
-  });
   document.querySelectorAll('[data-open-application]').forEach(button => {
     button.addEventListener('click', () => {
-      applicationStatus.textContent = '';
-      applicationStatus.removeAttribute('data-state');
       applicationDialog.showModal();
     });
   });
   document.querySelector('[data-close-application]').addEventListener('click', () => applicationDialog.close());
   applicationDialog.addEventListener('click', (event) => {
     if (event.target === applicationDialog) applicationDialog.close();
-  });
-  applicationForm.addEventListener('submit', (event) => {
-    if (applicationSubmissionPending) {
-      event.preventDefault();
-      return;
-    }
-
-    applicationSubmissionPending = true;
-    applicationSubmitButton.disabled = true;
-    applicationStatus.dataset.state = 'pending';
-    applicationStatus.textContent = 'Submitting your application...';
-    applicationSubmissionTimeout = setTimeout(() => {
-      applicationSubmissionPending = false;
-      applicationSubmitButton.disabled = false;
-      applicationStatus.dataset.state = 'error';
-      applicationStatus.textContent = 'No response received. Please try again or email heritage.summerschool@aueb.gr.';
-    }, 20000);
   });
 
   /* ========== Smooth anchor offset ========== */
