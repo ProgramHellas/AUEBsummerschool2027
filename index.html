@@ -666,7 +666,7 @@
   #capstone .pi-card h4 { text-transform: none; letter-spacing: 0; font-size: 1.08rem; color: var(--ink); font-family: var(--serif); margin-bottom: 10px; }
   #capstone .pi-card p { font-size: 0.92rem; }
   #capstone .pi-card.flip-card {
-    height: 460px; min-width: 0; padding: 0; border: 0; background: transparent;
+    height: 380px; min-width: 0; padding: 0; border: 0; background: transparent;
     backdrop-filter: none; perspective: 1200px; transition: none;
   }
   #capstone .pi-card.flip-card:hover { transform: none; border-color: transparent; }
@@ -679,7 +679,7 @@
   .flip-card:focus-visible .flip-card-inner { transform: rotateY(180deg); }
   .flip-face {
     position: absolute; inset: 0; display: flex; flex-direction: column;
-    justify-content: center; overflow-y: auto; padding: 26px;
+    justify-content: center; overflow-y: auto; padding: 20px;
     border: 1px solid var(--glass-border); border-radius: 16px;
     backface-visibility: hidden; box-shadow: 0 16px 36px rgba(0,0,0,0.24);
   }
@@ -693,7 +693,7 @@
   .flip-detail strong { display: block; margin-bottom: 4px; color: var(--gold-soft); font-size: 0.76rem; letter-spacing: 1px; text-transform: uppercase; }
   #capstone .flip-back p { color: var(--ink); font-size: 0.84rem; line-height: 1.5; }
   .assessment-front { position: relative; overflow: hidden; }
-  .assessment-front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.4; }
+  .assessment-front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
   #capstone .assessment-front h4 { position: relative; z-index: 1; }
   @media (prefers-reduced-motion: reduce) { .flip-card-inner { transition: none; } }
 
@@ -1058,7 +1058,6 @@
             <h4>Assessment</h4>
           </div>
           <div class="flip-face flip-back">
-            <h5>Assessment details</h5>
             <p>Capstone project and final presentation, completed in culturally diverse teams. The final day is for completing and presenting your recommendations.</p>
           </div>
         </div>
