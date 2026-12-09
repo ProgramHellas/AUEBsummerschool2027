@@ -255,7 +255,7 @@
     position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
     display: flex; flex-direction: column; align-items: center; gap: 8px;
     color: var(--ink-dim); font-size: 0.75rem; letter-spacing: 2px;
-    text-transform: uppercase; animation: fadeUp 1s 0.8s ease both;
+    text-transform: uppercase; animation: fadeUpCentered 1s 0.8s ease both;
   }
   .scroll-cue .line {
     width: 1px; height: 42px; background: linear-gradient(to bottom, var(--gold), transparent);
@@ -263,7 +263,7 @@
   }
   .scroll-cue.section-cue {
     top: 20px; bottom: auto; z-index: 1;
-    animation: fadeUp 0.9s ease both;
+    animation: fadeUpCentered 0.9s ease both;
   }
   .scroll-cue.section-cue .line { height: 34px; }
   @keyframes cuePulse {
@@ -274,6 +274,10 @@
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUpCentered {
+    from { opacity: 0; transform: translate(-50%, 30px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
   }
 
   /* ============ SECTION BASE ============ */
@@ -393,7 +397,7 @@
     display: flex; flex-direction: column; align-items: stretch; gap: 24px;
   }
   .pillar {
-    padding: 40px; border-radius: var(--card-radius);
+    padding: 28px; border-radius: var(--card-radius);
     border: 1px solid var(--glass-border);
     background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
     backdrop-filter: blur(10px);
