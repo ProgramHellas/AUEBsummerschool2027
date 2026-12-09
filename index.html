@@ -323,14 +323,15 @@
   .org-card h3 { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; margin-bottom: 10px; }
   .org-card p { color: var(--ink-dim); font-size: 0.95rem; }
   .org-right > p, .org-right .hl-txt span { color: #c5cedd; }
-  .org-left > p, .org-left .support p { color: #fff; }
+  .org-left > p { color: #fff; }
   .org-card .tag {
     display: inline-block; margin-top: 16px; font-size: 0.78rem;
     color: var(--gold-soft); font-weight: 600; letter-spacing: 0.5px;
   }
+  .org-card.org-left { width: 100%; max-width: 920px; justify-self: center; aspect-ratio: 1697 / 927; min-height: 360px; }
   .org-card .facade-image {
     position: absolute; inset: 0; z-index: 0; display: block;
-    width: 100%; height: 100%; object-fit: cover; object-position: center 55%;
+    width: 100%; height: 100%; object-fit: contain; object-position: center;
     opacity: 0.3; filter: saturate(0.78) contrast(1.04); pointer-events: none;
   }
   .org-left > :not(.facade-image) { position: relative; z-index: 1; }
@@ -339,16 +340,16 @@
     position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
   }
   .org-right .distinctive-collage img {
-    position: absolute; display: block; width: 23%; height: 86%;
-    object-fit: cover; opacity: 0.2; border-radius: 12px;
+    position: absolute; top: 50%; display: block; width: 48%; height: auto;
+    object-fit: contain; opacity: 0.2; border-radius: 12px;
     filter: saturate(0.72) contrast(1.05);
     box-shadow: 0 10px 24px rgba(0,0,0,0.22);
   }
   .org-right .distinctive-collage img:nth-child(1) {
-    top: 7%; left: 2%; transform: rotate(-1.5deg);
+    left: 1%; transform: translateY(-50%) rotate(-1deg);
   }
   .org-right .distinctive-collage img:nth-child(2) {
-    top: 7%; right: 2%; transform: rotate(1.5deg);
+    right: 1%; transform: translateY(-50%) rotate(1deg);
   }
   .org-right > :not(.distinctive-collage) { position: relative; z-index: 1; }
 
@@ -682,12 +683,7 @@
   .org-card { display: flex; flex-direction: column; }
   .org-card .tag { align-self: flex-start; }
   .org-sub { font-family: var(--serif); font-style: italic; color: var(--gold-soft); font-size: 1.05rem; margin: -2px 0 12px; }
-  .support { display: flex; gap: 14px; align-items: flex-start; margin: 18px 0 20px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.035); border: 1px solid var(--glass-border); }
-  .org-left .support { flex-direction: column; align-items: center; }
   .org-left .tag { align-self: center; }
-  .support .support-logo { flex-shrink: 0; margin-top: 2px; filter: drop-shadow(0 0 10px rgba(192,57,43,0.35)); animation: logoPulse 3.4s ease-in-out infinite; }
-  .support p { font-size: 0.9rem; }
-  @keyframes logoPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 
   .hl-list { list-style: none; margin-top: 22px; display: grid; gap: 12px; }
   .org-right .hl-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
@@ -705,7 +701,6 @@
   .hl-txt strong { color: var(--ink); font-weight: 600; font-size: 1rem; }
   .hl-txt span { color: var(--ink-dim); font-size: 0.88rem; line-height: 1.55; }
 
-  @media (prefers-reduced-motion: reduce) { .support .support-logo { animation: none; } }
   @media (max-width: 900px) { .lx-grid.four { grid-template-columns: 1fr; } }
   @media (max-width: 900px) {
     .org-right .hl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -780,18 +775,7 @@
       <div class="org-card org-left reveal">
         <h3>Athens University of Economics &amp; Business (AUEB)</h3>
         <p>Founded in 1920, the Athens University of Economics and Business is a leading Greek university specialising in economics, business and related disciplines. Its academic expertise in management and business provides the foundation for this interdisciplinary summer school.</p>
-        <div class="support">
-          <span class="support-logo"><svg width="34" height="34" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="3" y="3" width="58" height="58" rx="12" fill="#c0392b"></rect>
-            <g fill="#f5e6c8">
-              <path d="M32 12c-3 0-5 2.5-5 5.5 0 2 1 3.5 2.5 4.2C27 23 24 27 24 32c0 6 4 10 8 10s8-4 8-10c0-5-3-9-5.5-10.3C36 21 37 19.5 37 17.5 37 14.5 35 12 32 12z"></path>
-              <rect x="22" y="44" width="20" height="4" rx="2"></rect>
-              <rect x="20" y="40" width="24" height="3" rx="1.5"></rect>
-            </g>
-            <text x="32" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#f5e6c8">孔</text>
-          </svg></span>
-          <p>The programme is also supported by the Business Confucius Institute at Athens, adding an international and intercultural dimension to the learning experience.</p>
-        </div>
+        <p>The programme is also supported by the Business Confucius Institute at Athens, adding an international and intercultural dimension to the learning experience.</p>
         <span class="tag">Since 1920 · Economics &amp; Business</span>
         <img class="facade-image" src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/Athens%20University%20Neoclassical%20Facade.png" alt="Neoclassical facade of the Athens University of Economics and Business">
       </div>
