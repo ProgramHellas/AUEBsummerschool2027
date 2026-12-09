@@ -294,7 +294,7 @@
 
   /* ============ ORGANISERS ============ */
   .organisers { padding-top: 60px; }
-  .org-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .org-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
   .org-card {
     position: relative; padding: 36px; border-radius: var(--card-radius);
     background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
@@ -322,6 +322,12 @@
   .org-card .tag {
     display: inline-block; margin-top: 16px; font-size: 0.78rem;
     color: var(--gold-soft); font-weight: 600; letter-spacing: 0.5px;
+  }
+  .org-card .facade-image {
+    display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover;
+    object-position: center 55%; margin-top: 18px; border-radius: 12px;
+    border: 1px solid var(--glass-border); filter: saturate(0.78) contrast(1.04);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.28);
   }
 
   /* ============ WHY / WHO (split) ============ */
@@ -733,6 +739,7 @@
           <p>The programme is also supported by the Business Confucius Institute at Athens, adding an international and intercultural dimension to the learning experience.</p>
         </div>
         <span class="tag">Since 1920 · Economics &amp; Business</span>
+        <img class="facade-image" src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/Athens%20University%20Neoclassical%20Facade.png" alt="Neoclassical facade of the Athens University of Economics and Business">
       </div>
       <div class="org-card org-right reveal">
         <div class="icon">✨</div>
