@@ -667,26 +667,30 @@
   #capstone .pi-card p { font-size: 0.92rem; }
   #capstone .pi-card.flip-card {
     height: 380px; min-width: 0; padding: 0; border: 0; background: transparent;
-    backdrop-filter: none; perspective: 1200px; transition: none;
+    backdrop-filter: none; -webkit-perspective: 1200px; perspective: 1200px; transition: none;
   }
   #capstone .pi-card.flip-card:hover { transform: none; border-color: transparent; }
   .flip-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
   .flip-card-inner {
-    position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+    position: relative; width: 100%; height: 100%;
+    -webkit-transform-style: preserve-3d; transform-style: preserve-3d;
     transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .flip-card:hover .flip-card-inner,
-  .flip-card:focus-visible .flip-card-inner { transform: rotateY(180deg); }
+  .flip-card:focus-visible .flip-card-inner {
+    -webkit-transform: rotateY(180deg); transform: rotateY(180deg);
+  }
   .flip-face {
     position: absolute; inset: 0; display: flex; flex-direction: column;
     justify-content: center; overflow-y: auto; padding: 20px;
     border: 1px solid var(--glass-border); border-radius: 16px;
-    backface-visibility: hidden; box-shadow: 0 16px 36px rgba(0,0,0,0.24);
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    box-shadow: 0 16px 36px rgba(0,0,0,0.24);
   }
   .flip-front { align-items: center; text-align: center; color: #fff; background: linear-gradient(145deg, #1a2236, #101725); }
   #capstone .flip-front h4 { color: #fff; font-size: 1.12rem; line-height: 1.35; }
   #capstone .flip-front p { color: #fff; font-size: 0.92rem; line-height: 1.55; }
-  .flip-back { align-items: center; justify-content: center; padding: 22px; transform: rotateY(180deg); text-align: center; background: rgba(17,24,39,0.98); }
+  .flip-back { align-items: center; justify-content: center; padding: 22px; -webkit-transform: rotateY(180deg); transform: rotateY(180deg); text-align: center; background: rgba(17,24,39,0.98); }
   .flip-back h5 { color: var(--gold-soft); font-family: var(--serif); font-size: 1.08rem; margin-bottom: 8px; }
   .flip-detail { width: 100%; max-width: 320px; }
   .flip-detail + .flip-detail { margin-top: 12px; }
@@ -1051,7 +1055,7 @@
           </div>
         </div>
       </div>
-      <div class="pi-card flip-card reveal" tabindex="0" role="group" aria-label="Assessment details">
+      <div class="pi-card flip-card reveal" tabindex="0" role="group" aria-label="Assessment card">
         <div class="flip-card-inner">
           <div class="flip-face flip-front assessment-front">
             <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/41_40583215603_o.jpg" alt="">
