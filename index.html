@@ -330,6 +330,25 @@
     opacity: 0.3; filter: saturate(0.78) contrast(1.04); pointer-events: none;
   }
   .org-left > :not(.facade-image) { position: relative; z-index: 1; }
+  .org-right .distinctive-collage {
+    position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  }
+  .org-right .distinctive-collage img {
+    position: absolute; display: block; width: 44%; aspect-ratio: 4 / 3;
+    object-fit: cover; opacity: 0.2; border-radius: 12px;
+    filter: saturate(0.72) contrast(1.05);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+  }
+  .org-right .distinctive-collage img:nth-child(1) {
+    top: 3%; right: 5%; transform: rotate(2deg);
+  }
+  .org-right .distinctive-collage img:nth-child(2) {
+    top: 39%; left: 4%; transform: rotate(-2deg);
+  }
+  .org-right .distinctive-collage img:nth-child(3) {
+    right: 5%; bottom: 3%; transform: rotate(1.5deg);
+  }
+  .org-right > :not(.distinctive-collage) { position: relative; z-index: 1; }
 
   /* ============ WHY / WHO (split) ============ */
   .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; }
@@ -743,6 +762,11 @@
         <img class="facade-image" src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/Athens%20University%20Neoclassical%20Facade.png" alt="Neoclassical facade of the Athens University of Economics and Business">
       </div>
       <div class="org-card org-right reveal">
+        <div class="distinctive-collage" aria-hidden="true">
+          <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/31_46825641494_o.jpg" alt="">
+          <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/day-2_32642418077_o.jpg" alt="">
+          <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/day-2_33708078308_o.jpg" alt="">
+        </div>
         <div class="icon">✨</div>
         <h3>What Makes This Programme Distinctive?</h3>
         <div class="org-sub">More Than a Summer Course</div>
