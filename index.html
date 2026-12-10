@@ -574,16 +574,20 @@
     border-radius: 12px; box-shadow: 0 10px 24px rgba(0,0,0,0.22);
   }
   .pi-card:hover { border-color: var(--line); transform: translateY(-4px); }
-  .pi-card .pi-ico {
-    width: 44px; height: 44px; border-radius: 12px;
-    background: linear-gradient(135deg, rgba(212,168,67,0.2), rgba(232,149,74,0.08));
-    border: 1px solid var(--line);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem; margin-bottom: 16px;
-  }
   .pi-card h4 { font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; font-weight: 700; }
   .pi-card p { color: var(--ink); font-weight: 500; font-size: 1.02rem; }
   .pi-card small { display: block; color: var(--ink-dim); font-size: 0.82rem; margin-top: 4px; }
+  #practical .pi-grid {
+    position: relative; isolation: isolate; overflow: hidden;
+    grid-auto-rows: 1fr; gap: 16px; padding: 20px; border-radius: 20px;
+    background: rgba(10,14,26,0.82);
+  }
+  #practical .pi-grid::before {
+    content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: url("https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/41_40583215603_o.jpg") center / cover no-repeat;
+    opacity: 0.2;
+  }
+  #practical .pi-card { position: relative; z-index: 1; padding: 18px; }
 
   /* ============ CTA ============ */
   .cta-band {
@@ -784,6 +788,8 @@
 
   @media (max-width: 900px) { .lx-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .lx-grid.four { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { #practical .pi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { #practical .pi-grid { grid-template-columns: 1fr; } }
   @media (max-width: 900px) {
     .org-right .hl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .org-right .hl-txt strong { font-size: 0.96rem; }
@@ -1165,15 +1171,15 @@
       <p>The essentials at a glance.</p>
     </div>
     <div class="pi-grid">
-      <div class="pi-card reveal"><div class="pi-ico">📅</div><h4>Dates</h4><p>1 – 10 July 2027</p><small>10 days in the heart of Athens.</small></div>
-      <div class="pi-card reveal"><div class="pi-ico">📍</div><h4>Location</h4><p>Athens, Greece</p><small>Hosted by AUEB and the Business Confucius Institute at Athens.</small></div>
-      <div class="pi-card reveal"><div class="pi-ico">🗣️</div><h4>Language</h4><p>English</p><small>B2 level, or a short interview to confirm your level.</small></div>
-      <div class="pi-card reveal"><div class="pi-ico">👥</div><h4>Cohort</h4><p>Up to 50 students</p><small>From different countries and continents.</small></div>
-      <div class="pi-card reveal"><div class="pi-ico">🎟️</div><h4>Included</h4><p>Tuition · Visits · Accommodation · Lunch</p></div>
-      <div class="pi-card reveal"><div class="pi-ico">🛏️</div><h4>Accommodation</h4><p>Close to AUEB</p><small>Near historic central Athens and bohemian Pangrati, a lively student neighbourhood. Details will be confirmed to admitted students.</small></div>
-      <div class="pi-card reveal"><div class="pi-ico">💶</div><h4>Programme Fee</h4><p>1,500 EUR</p></div>
-      <div class="pi-card reveal"><div class="pi-ico">⏰</div><h4>Application Deadline</h4><p>30 April 2027</p><small>Apply early — places are limited.</small></div>
-      <div class="pi-card reveal"><div class="pi-ico">✉️</div><h4>Questions?</h4><p><a href="mailto:heritage.summerschool@aueb.gr">heritage.summerschool@aueb.gr</a></p><small>Contact the summer school team.</small></div>
+      <div class="pi-card reveal"><h4>Dates</h4><p>1 – 10 July 2027</p><small>10 days in the heart of Athens.</small></div>
+      <div class="pi-card reveal"><h4>Location</h4><p>Athens, Greece</p><small>Hosted by AUEB and the Business Confucius Institute at Athens.</small></div>
+      <div class="pi-card reveal"><h4>Language</h4><p>English</p><small>B2 level, or a short interview to confirm your level.</small></div>
+      <div class="pi-card reveal"><h4>Cohort</h4><p>Up to 50 students</p><small>From different countries and continents.</small></div>
+      <div class="pi-card reveal"><h4>Included</h4><p>Tuition · Visits · Accommodation · Lunch</p></div>
+      <div class="pi-card reveal"><h4>Accommodation</h4><p>Close to AUEB</p><small>Near historic central Athens and bohemian Pangrati, a lively student neighbourhood. Details will be confirmed to admitted students.</small></div>
+      <div class="pi-card reveal"><h4>Programme Fee</h4><p>1,500 EUR</p></div>
+      <div class="pi-card reveal"><h4>Application Deadline</h4><p>30 April 2027</p><small>Apply early — places are limited.</small></div>
+      <div class="pi-card reveal"><h4>Questions?</h4><p><a href="mailto:heritage.summerschool@aueb.gr">heritage.summerschool@aueb.gr</a></p><small>Contact the summer school team.</small></div>
     </div>
   </div>
 </section>
