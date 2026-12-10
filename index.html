@@ -697,8 +697,10 @@
   .flip-detail strong { display: block; margin-bottom: 4px; color: var(--gold-soft); font-size: 0.76rem; letter-spacing: 1px; text-transform: uppercase; }
   #capstone .flip-back p { color: var(--ink); font-size: 0.84rem; line-height: 1.5; }
   .assessment-front { overflow: hidden; -webkit-transform: rotateY(0deg); transform: rotateY(0deg); }
-  .assessment-front img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
+  .assessment-front img, .project1-front img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
   #capstone .assessment-front h4 { position: relative; z-index: 1; }
+  .project1-front { overflow: hidden; }
+  .project1-front > :not(img) { position: relative; z-index: 1; }
   @media (prefers-reduced-motion: reduce) { .flip-card-inner { transition: none; } }
 
   /* ===== capstone: challenge & expected outcome ===== */
@@ -992,7 +994,8 @@
     <div class="pi-grid">
       <div class="pi-card flip-card reveal" tabindex="0" role="group" aria-label="Project 1 details">
         <div class="flip-card-inner">
-          <div class="flip-face flip-front">
+          <div class="flip-face flip-front project1-front">
+            <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/Student%20Presentations.png" alt="">
             <h4>Project 1: Attracting International Visitors to a Local Museum</h4>
             <p>A small local museum wants to increase its attractiveness to international visitors but has limited financial and human resources.</p>
           </div>
