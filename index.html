@@ -687,7 +687,7 @@
     -webkit-backface-visibility: hidden; backface-visibility: hidden;
     box-shadow: 0 16px 36px rgba(0,0,0,0.24);
   }
-  .flip-front { align-items: center; text-align: center; color: #fff; background: linear-gradient(145deg, #1a2236, #101725); }
+  .flip-front { align-items: center; text-align: center; color: #fff; background: linear-gradient(145deg, #1a2236, #101725); -webkit-transform: rotateY(0deg); transform: rotateY(0deg); }
   #capstone .flip-front h4 { color: #fff; font-size: 1.12rem; line-height: 1.35; }
   #capstone .flip-front p { color: #fff; font-size: 0.92rem; line-height: 1.55; }
   .flip-back { align-items: center; justify-content: center; padding: 22px; -webkit-transform: rotateY(180deg); transform: rotateY(180deg); text-align: center; background: rgba(17,24,39,0.98); }
@@ -696,11 +696,9 @@
   .flip-detail + .flip-detail { margin-top: 12px; }
   .flip-detail strong { display: block; margin-bottom: 4px; color: var(--gold-soft); font-size: 0.76rem; letter-spacing: 1px; text-transform: uppercase; }
   #capstone .flip-back p { color: var(--ink); font-size: 0.84rem; line-height: 1.5; }
-  .assessment-front { overflow: hidden; -webkit-transform: rotateY(0deg); transform: rotateY(0deg); }
-  .assessment-front img, .project1-front img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
-  #capstone .assessment-front h4 { position: relative; z-index: 1; }
-  .project1-front { overflow: hidden; }
-  .project1-front > :not(img) { position: relative; z-index: 1; }
+  .flip-front.has-background-image { overflow: hidden; }
+  .flip-front.has-background-image > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
+  .flip-front.has-background-image > :not(img) { position: relative; z-index: 1; }
   @media (prefers-reduced-motion: reduce) { .flip-card-inner { transition: none; } }
 
   /* ===== capstone: challenge & expected outcome ===== */
@@ -994,7 +992,7 @@
     <div class="pi-grid">
       <div class="pi-card flip-card reveal" tabindex="0" role="group" aria-label="Project 1 details">
         <div class="flip-card-inner">
-          <div class="flip-face flip-front project1-front">
+          <div class="flip-face flip-front has-background-image">
             <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/Student%20Presentations.png" alt="">
             <h4>Project 1: Attracting International Visitors to a Local Museum</h4>
             <p>A small local museum wants to increase its attractiveness to international visitors but has limited financial and human resources.</p>
@@ -1060,7 +1058,7 @@
       </div>
       <div class="pi-card flip-card reveal" tabindex="0" role="group" aria-label="Assessment card">
         <div class="flip-card-inner">
-          <div class="flip-face flip-front assessment-front">
+          <div class="flip-face flip-front has-background-image">
             <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/41_40583215603_o.jpg" alt="">
             <h4>Assessment</h4>
           </div>
