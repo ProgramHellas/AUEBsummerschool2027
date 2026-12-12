@@ -261,11 +261,6 @@
     width: 1px; height: 42px; background: linear-gradient(to bottom, var(--gold), transparent);
     animation: cuePulse 2.2s ease-in-out infinite;
   }
-  .scroll-cue.section-cue {
-    top: 20px; bottom: auto; z-index: 1;
-    animation: fadeUpCentered 0.9s ease both;
-  }
-  .scroll-cue.section-cue .line { height: 34px; }
   @keyframes cuePulse {
     0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
     50% { transform: scaleY(1); opacity: 1; }
@@ -282,6 +277,7 @@
 
   /* ============ SECTION BASE ============ */
   section { padding: 96px 0; position: relative; }
+  #audience, #curriculum, #experience, #schedule, #capstone, #details, #practical { padding-top: 64px; }
   .section-head { text-align: center; max-width: 720px; margin: 0 auto 70px; }
   .section-head .kicker {
     display: inline-block; font-size: 0.78rem; letter-spacing: 3px;
@@ -660,8 +656,7 @@
     .lx-grid { grid-template-columns: 1fr; }
     .stats { grid-template-columns: 1fr 1fr; }
     section { padding: 68px 0; }
-    .scroll-cue.section-cue { top: 8px; gap: 5px; font-size: 0.65rem; }
-    .scroll-cue.section-cue .line { height: 24px; }
+    #audience, #curriculum, #experience, #schedule, #capstone, #details, #practical { padding-top: 44px; }
     .hero .topline { flex-wrap: wrap; gap: 14px; }
     .hero .eyebrow { font-size: 0.68rem; letter-spacing: 1px; }
     .hero .partner-logos { margin-left: auto; max-width: 100%; flex-wrap: wrap; justify-content: flex-end; }
@@ -908,7 +903,6 @@
 <!-- WHO & WHY -->
 <section id="audience">
   <div class="wrap">
-    <div class="scroll-cue section-cue" aria-hidden="true"><span>Scroll</span><span class="line"></span></div>
     <div class="split-grid">
       <div class="info-card reveal">
         <div class="ic-top">
@@ -943,7 +937,6 @@
 <!-- CURRICULUM -->
 <section id="curriculum" class="curriculum">
   <div class="wrap">
-    <div class="scroll-cue section-cue" aria-hidden="true"><span>Scroll</span><span class="line"></span></div>
     <div class="section-head reveal">
       <span class="kicker">What you will study</span>
       <h2>Seven modules, two fields</h2>
@@ -979,7 +972,6 @@
 <!-- LEARNING EXPERIENCE -->
 <section id="experience">
   <div class="wrap">
-    <div class="scroll-cue section-cue" aria-hidden="true"><span>Scroll</span><span class="line"></span></div>
     <div class="section-head reveal">
       <span class="kicker">A living classroom</span>
       <h2>Why Athens? The city is part of the syllabus.</h2>
@@ -998,7 +990,6 @@
 <!-- SCHEDULE -->
 <section id="schedule">
   <div class="wrap">
-    <div class="scroll-cue section-cue" aria-hidden="true"><span>Scroll</span><span class="line"></span></div>
     <div class="section-head reveal">
       <span class="kicker">Programme details</span>
       <h2>10 days in Athens</h2>
@@ -1037,7 +1028,6 @@
 <!-- CAPSTONE -->
 <section id="capstone">
   <div class="wrap">
-    <div class="scroll-cue section-cue" aria-hidden="true"><span>Scroll</span><span class="line"></span></div>
     <div class="section-head reveal">
       <span class="kicker">Capstone project</span>
       <h2>One real team project</h2>
@@ -1132,7 +1122,6 @@
 <!-- ACADEMIC DETAILS -->
 <section id="details">
   <div class="wrap">
-    <div class="scroll-cue section-cue" aria-hidden="true"><span>Scroll</span><span class="line"></span></div>
     <div class="section-head reveal">
       <span class="kicker">Academic details</span>
       <h2>Credits, contact hours &amp; outcomes</h2>
@@ -1182,7 +1171,6 @@
 <!-- PRACTICAL INFO -->
 <section id="practical">
   <div class="wrap">
-    <div class="scroll-cue section-cue" aria-hidden="true"><span>Scroll</span><span class="line"></span></div>
     <div class="section-head reveal">
       <span class="kicker">Practical information</span>
       <h2>Everything you need to know</h2>
