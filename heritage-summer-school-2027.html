@@ -71,10 +71,12 @@
     .site-header { position: absolute; z-index: 5; inset: 0 0 auto; color: var(--on-dark); }
     .nav { display: flex; align-items: center; justify-content: space-between; min-height: 92px; border-bottom: 1px solid var(--glass-border); }
     .brand { display: flex; align-items: center; gap: 0.9rem; text-decoration: none; }
-    .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; color: var(--accent2); border: 1px solid var(--glass-border); border-radius: 50%; }
-    .brand-mark svg { width: 25px; }
+    .brand > img { display: block; flex: 0 0 auto; object-fit: contain; }
+    .brand .aueb-logo { width: 112px; height: auto; }
+    .brand .abci-logo { width: 32px; height: 32px; }
+    .brand-copy { min-width: 0; }
     .brand strong { display: block; font-size: 0.9rem; letter-spacing: 0.12em; }
-    .brand span { display: block; color: var(--on-dark-muted); font-size: 0.72rem; letter-spacing: 0.05em; }
+    .brand-copy > span { display: block; color: var(--on-dark-muted); font-size: 0.72rem; letter-spacing: 0.05em; }
     .nav-actions { display: flex; align-items: center; gap: 0.7rem; }
     .open-badge { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--on-dark-muted); font-size: 0.78rem; }
     .open-badge::before { width: 7px; height: 7px; content: ""; background: var(--accent2); border-radius: 50%; box-shadow: 0 0 0 5px var(--glass); }
@@ -234,7 +236,13 @@
     @media (max-width: 720px) {
       .shell { width: min(100% - 1.5rem, var(--max)); }
       .nav { min-height: 76px; }
-      .brand span, .open-badge, .nav-actions .btn span { display: none; }
+      .brand { min-width: 0; gap: 0.55rem; }
+      .brand .aueb-logo { width: 72px; }
+      .brand .abci-logo { width: 24px; height: 24px; }
+      .brand-copy { max-width: 140px; }
+      .brand strong { font-size: 0.76rem; letter-spacing: 0.07em; }
+      .brand-copy > span { font-size: 0.62rem; letter-spacing: 0.02em; line-height: 1.2; }
+      .open-badge, .nav-actions .btn span { display: none; }
       .hero-main { grid-template-columns: 1fr; min-height: auto; padding-top: 8rem; padding-bottom: 1rem; }
       .hero h1 { font-size: clamp(3rem, 15vw, 5.2rem); }
       .hero-art { min-height: 300px; margin-top: -1rem; }
@@ -288,10 +296,9 @@
   <header class="site-header">
     <div class="shell nav">
       <a class="brand" href="#top" aria-label="Heritage Management Summer School home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 27h24M6 23h20M8 10h16M16 3 5 10h22L16 3ZM10 12v9M16 12v9M22 12v9"/></svg>
-        </span>
-        <span><strong>AUEB + ABCI</strong><span>International Summer School 2027</span></span>
+        <img class="aueb-logo" src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/AUEB-LOGO.png" alt="Athens University of Economics and Business logo">
+        <img class="abci-logo" src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/Confucious_Institute_logo.svg" alt="Business Confucius Institute at Athens logo">
+        <span class="brand-copy"><strong>AUEB + ABCI</strong><span>International Summer School 2027</span></span>
       </a>
       <div class="nav-actions">
         <span class="open-badge">Applications open</span>
