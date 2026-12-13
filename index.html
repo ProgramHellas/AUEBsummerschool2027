@@ -143,30 +143,9 @@
   /* ============ HERO ============ */
   .hero {
     min-height: 100vh; display: flex; flex-direction: column;
-    justify-content: center; padding: 140px 28px 80px;
+    justify-content: flex-start; padding: 100px 28px 80px;
     position: relative;
   }
-  .hero .topline {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 24px; width: 100%; margin-bottom: 30px;
-    animation: fadeUp 0.9s ease both;
-  }
-  .hero .eyebrow {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 8px 18px; border-radius: 999px;
-    background: var(--glass); border: 1px solid var(--line);
-    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
-    color: var(--gold-soft); font-weight: 600;
-    width: fit-content; max-width: 100%;
-  }
-  .hero .partner-logos {
-    display: flex; flex: 0 0 auto; align-items: center; gap: 16px;
-  }
-  .hero .partner-logos img {
-    display: block; width: auto; max-width: 108px; height: 54px;
-    object-fit: contain;
-  }
-  .hero .partner-logos .aueb-logo { max-width: 324px; height: 162px; }
   .hero h1 {
     font-family: var(--serif);
     font-size: clamp(2.6rem, 6.5vw, 5.6rem);
@@ -674,11 +653,6 @@
     .stats { grid-template-columns: 1fr 1fr; }
     section { padding: 68px 0; }
     #audience, #curriculum, #experience, #schedule, #capstone, #details, #practical { padding-top: 44px; }
-    .hero .topline { flex-wrap: wrap; gap: 14px; }
-    .hero .eyebrow { font-size: 0.68rem; letter-spacing: 1px; }
-    .hero .partner-logos { margin-left: auto; max-width: 100%; flex-wrap: wrap; justify-content: flex-end; }
-    .hero .partner-logos img { max-width: 88px; height: 44px; }
-    .hero .partner-logos .aueb-logo { max-width: min(264px, calc(100vw - 120px)); height: 132px; }
   }
 
   /* ===== added for the updated programme content ===== */
@@ -861,13 +835,6 @@
 <!-- HERO -->
 <header class="hero">
   <div class="wrap">
-    <div class="topline">
-      <span class="eyebrow">✦ AUEB &nbsp;×&nbsp; Business Confucius Institute at Athens &nbsp;✦&nbsp; Athens</span>
-      <div class="partner-logos">
-        <img src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/Confucious_Institute_logo.svg" alt="Business Confucius Institute at Athens logo">
-        <img class="aueb-logo" src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/AUEB-LOGO.png" alt="Athens University of Economics and Business logo">
-      </div>
-    </div>
     <h1>Heritage Management<br><span class="amp">Summer</span> School 2027</h1>
     <p class="sub">Where cultural heritage meets global management.</p>
     <p class="lead">A 10-day international summer school in Athens for undergraduate and postgraduate students from any discipline, combining cultural heritage studies with management education through lectures, workshops, cultural visits and a real team project.</p>
