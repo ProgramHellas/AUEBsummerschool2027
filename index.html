@@ -111,11 +111,14 @@
     font-family: var(--serif); font-size: 1.15rem; font-weight: 600;
     color: var(--ink);
   }
-  nav.top .brand .dot {
-    width: 10px; height: 10px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--gold), var(--amber));
-    box-shadow: 0 0 14px var(--gold);
+  nav.top .brand-logos {
+    display: flex; flex: 0 0 auto; align-items: center; gap: 8px;
   }
+  nav.top .brand-logos img { display: block; object-fit: contain; }
+  nav.top .brand-logos .aueb-logo { width: 128px; height: auto; }
+  nav.top .brand-logos .abci-logo { width: 32px; height: 32px; }
+  nav.top .brand-text { white-space: nowrap; }
+  nav.top .brand-text strong { font-weight: 700; }
   nav.top ul { display: flex; gap: 30px; list-style: none; }
   nav.top ul a {
     color: var(--ink-dim); text-decoration: none; font-size: 0.9rem;
@@ -658,6 +661,13 @@
     .tl-spacer { display: none; }
   }
   @media (max-width: 560px) {
+    nav.top { gap: 8px; padding: 12px; }
+    nav.top .brand { gap: 8px; font-size: 0.78rem; }
+    nav.top .brand-logos { gap: 5px; }
+    nav.top .brand-logos .aueb-logo { width: 64px; }
+    nav.top .brand-logos .abci-logo { width: 24px; height: 24px; }
+    nav.top .brand-text { min-width: 0; white-space: normal; line-height: 1.2; }
+    nav.top .cta { flex-shrink: 0; padding: 8px 12px; font-size: 0.76rem; }
     .pillar ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pillar.left ul li:nth-child(n+4), .pillar.right ul li { grid-column: span 2; }
     .lx-grid { grid-template-columns: 1fr; }
@@ -831,7 +841,13 @@
 
 <!-- NAV -->
 <nav class="top">
-  <div class="brand"><span class="dot"></span> Heritage Management 2027</div>
+  <div class="brand">
+    <span class="brand-logos">
+      <img class="aueb-logo" src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/AUEB-LOGO.png" alt="Athens University of Economics and Business logo">
+      <img class="abci-logo" src="https://raw.githubusercontent.com/ProgramHellas/AUEBsummerschool2027/main/Confucious_Institute_logo.svg" alt="Business Confucius Institute at Athens logo">
+    </span>
+    <span class="brand-text"><strong>AUEB + ABCI</strong> International Summer School 2027</span>
+  </div>
   <ul>
     <li><a href="#about">About</a></li>
     <li><a href="#curriculum">Curriculum</a></li>
