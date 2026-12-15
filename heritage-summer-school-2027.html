@@ -218,6 +218,8 @@
     .microsoft-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
     .microsoft-head h2 { margin: 0; font-size: 1.4rem; }
     .microsoft-frame { width: 100%; min-height: 1100px; border: 1px solid var(--rule); border-radius: var(--radius-small); background: var(--bg2); }
+    .microsoft-fallback { margin: 0.8rem 0 0; color: var(--muted); font-size: 0.85rem; }
+    .microsoft-fallback a { color: var(--accent); font-weight: 750; text-underline-offset: 3px; }
     .toast { position: fixed; z-index: 110; right: 1.2rem; bottom: 1.2rem; max-width: min(420px, calc(100% - 2.4rem)); padding: 0.9rem 1.1rem; color: var(--on-dark); background: var(--navy); border: 1px solid var(--glass-border); border-radius: 10px; box-shadow: var(--shadow); font-size: 0.85rem; animation: rise 200ms ease both; }
     .toast.error { background: var(--error); }
     .print-only { display: none; }
@@ -496,6 +498,7 @@
       <section class="microsoft-panel" id="microsoftView" aria-labelledby="microsoftTitle" hidden>
         <div class="microsoft-head"><div><p class="eyebrow">Connected application</p><h2 id="microsoftTitle">Microsoft Forms</h2></div><button class="btn btn-secondary btn-small" type="button" id="showCustomForm">Use the designed form</button></div>
         <iframe class="microsoft-frame" id="microsoftFrame" title="Heritage Summer School application in Microsoft Forms" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <p class="microsoft-fallback">If the form does not load here, <a id="microsoftOpenLink" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oqRbrVd4oU6JXrPVIHoXT2AVsjpx24xFv6MDMcb1AUhUN0FRSjdCRkw5QlUwWkVTNVdSOTBFSlU4Ry4u" target="_blank" rel="noopener noreferrer">open the application form directly</a>.</p>
       </section>
     </div>
   </main>
@@ -519,7 +522,7 @@
       </div>
       <div class="setup-block">
         <h3>Option 2 · Embed a Microsoft Form</h3>
-        <p>In Microsoft Forms, open your form and choose <strong>Collect responses → Embed</strong>. Copy the URL from the iframe’s <strong>src</strong> attribute. Microsoft Forms responses continue to use Microsoft’s built-in response storage and Excel export.</p>
+        <p>In Microsoft Forms, open your form and choose <strong>Collect responses → Embed</strong>. Copy the URL from the iframe’s <strong>src</strong> attribute. Responses are stored by Microsoft Forms; configure response email notifications in the form’s Microsoft Forms settings.</p>
         <label for="microsoftUrl">Microsoft Forms embed URL</label><input id="microsoftUrl" type="url" inputmode="url" placeholder="https://forms.office.com/...">
         <label class="choice" style="margin-top:0.75rem"><input id="useMicrosoft" type="checkbox"><span class="choice-text">Display the Microsoft Form instead of this designed form</span></label>
       </div>
@@ -545,8 +548,8 @@
       // Publishers can preconfigure this file by replacing the empty values below.
       const DEFAULT_CONFIG = {
         endpoint: '',
-        microsoftFormsUrl: '',
-        useMicrosoft: false
+        microsoftFormsUrl: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oqRbrVd4oU6JXrPVIHoXT2AVsjpx24xFv6MDMcb1AUhUN0FRSjdCRkw5QlUwWkVTNVdSOTBFSlU4Ry4u&embed=true',
+        useMicrosoft: true
       };
       const PROGRAMME = 'Heritage Management International Summer School 2027';
       const DRAFT_KEY = 'heritageSummerSchool2027.draft';
@@ -933,6 +936,7 @@
         if (microsoftMode) {
           const frame = document.getElementById('microsoftFrame');
           if (frame.src !== config.microsoftFormsUrl) frame.src = config.microsoftFormsUrl;
+          document.getElementById('microsoftOpenLink').href = config.microsoftFormsUrl.replace(/[?&]embed=true\b/, '');
         }
         updateConnectionCopy();
       }
