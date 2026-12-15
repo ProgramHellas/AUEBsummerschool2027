@@ -478,6 +478,7 @@
             <div class="review-banner"><strong>Almost there.</strong> Use the section buttons on the left to revisit any answer before submitting.</div>
             <div class="review-grid" id="reviewSummary" aria-label="Application summary"></div>
             <p class="review-note" id="connectionStatus">No online connection configured. You can prepare your application and return it by email.</p>
+            <p class="review-note" id="microsoftHandoffNote" hidden>Continue opens Microsoft Forms in a new tab. Answers entered on this page are saved only in this browser and are not transferred; complete and submit the Microsoft Form there. <a id="microsoftHandoffLink" href="#" target="_blank" rel="noopener noreferrer">Open the Microsoft Form</a>.</p>
             <fieldset class="declaration-list" style="border:0;padding:0;margin:1.6rem 0 0;min-width:0"><legend class="field-label" style="margin-bottom:0.8rem">Declaration</legend>
               <div class="choice-list">
                 <label class="choice"><input type="checkbox" name="decl_true"><span class="choice-text">I confirm that the information provided in this form is true and complete.</span></label>
@@ -893,12 +894,25 @@
       }
 
       function updateConnectionCopy() {
+        const microsoftHandoffAvailable = Boolean(config.microsoftFormsUrl && !config.endpoint);
         document.getElementById('connectionStatus').textContent = config.endpoint
           ? 'Online collection is connected. Submitting sends this application to the configured secure endpoint.'
-          : 'No online connection configured. You can prepare your application and return it by email.';
+          : microsoftHandoffAvailable
+            ? 'Continue to Microsoft Forms to submit your application.'
+            : 'No online connection configured. You can prepare your application and return it by email.';
+        document.getElementById('microsoftHandoffNote').hidden = !microsoftHandoffAvailable;
+        if (microsoftHandoffAvailable) document.getElementById('microsoftHandoffLink').href = microsoftResponseUrl();
         document.getElementById('submitButton').innerHTML = config.endpoint
           ? 'Submit application <span aria-hidden="true">→</span>'
-          : 'Prepare submission <span aria-hidden="true">→</span>';
+          : microsoftHandoffAvailable
+            ? 'Continue to Microsoft Forms <span aria-hidden="true">→</span>'
+            : 'Prepare submission <span aria-hidden="true">→</span>';
+      }
+
+      function microsoftResponseUrl() {
+        const url = new URL(config.microsoftFormsUrl);
+        url.searchParams.delete('embed');
+        return url.href;
       }
 
       async function submitToEndpoint() {
@@ -936,7 +950,7 @@
         if (microsoftMode) {
           const frame = document.getElementById('microsoftFrame');
           if (frame.src !== config.microsoftFormsUrl) frame.src = config.microsoftFormsUrl;
-          document.getElementById('microsoftOpenLink').href = config.microsoftFormsUrl.replace(/[?&]embed=true\b/, '');
+          document.getElementById('microsoftOpenLink').href = microsoftResponseUrl();
         }
         updateConnectionCopy();
       }
@@ -1033,6 +1047,10 @@
         saveDraft(false);
         updateReview();
         if (config.endpoint) await submitToEndpoint();
+        else if (config.microsoftFormsUrl) {
+          window.open(microsoftResponseUrl(), '_blank', 'noopener,noreferrer');
+          showToast('Continue in Microsoft Forms and submit your application there. Answers from this page were not transferred.');
+        }
         else setSuccessMode('ready');
       });
 
