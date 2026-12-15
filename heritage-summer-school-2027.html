@@ -304,6 +304,9 @@
       </a>
       <div class="nav-actions">
         <span class="open-badge">Applications open</span>
+        <button class="btn btn-outline-light btn-small" type="button" data-open-setup aria-label="View Microsoft Forms submission details">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg><span>Data connection</span>
+        </button>
       </div>
     </div>
   </header>
@@ -352,10 +355,10 @@
     </section>
 
     <div class="intro-strip">
-      <div class="shell"><p><strong>Your next chapter starts here.</strong> Complete and submit the Microsoft Form below to send your application.</p><a href="mailto:heritage.summerschool@aueb.gr">heritage.summerschool@aueb.gr</a></div>
+      <div class="shell"><p><strong>Your next chapter starts here.</strong> Complete all fields marked * and review your application before submitting.</p><a href="mailto:heritage.summerschool@aueb.gr">heritage.summerschool@aueb.gr</a></div>
     </div>
 
-    <div class="shell workspace ms-mode" id="application">
+    <div class="shell workspace" id="application">
       <aside class="sidebar" aria-label="Application progress">
         <div class="progress-card">
           <div class="progress-top">
@@ -380,7 +383,7 @@
         </div>
       </aside>
 
-      <div class="form-column" id="customFormView" hidden>
+      <div class="form-column" id="customFormView">
         <div class="print-only"><h1>Heritage Management International Summer School 2027</h1><p>Application Form · Athens, Greece · 1–10 July 2027 · Fee 1,500 EUR</p></div>
         <div class="form-heading">
           <p class="eyebrow">Application form · 2027</p>
@@ -474,7 +477,8 @@
             <div class="section-heading"><span class="section-number">06</span><div><h2 id="section-6-title">Declaration & review</h2><p>Review your details, confirm your declaration, and prepare your application.</p></div></div>
             <div class="review-banner"><strong>Almost there.</strong> Use the section buttons on the left to revisit any answer before submitting.</div>
             <div class="review-grid" id="reviewSummary" aria-label="Application summary"></div>
-            <p class="review-note" id="connectionStatus">No online connection configured. You can prepare your application and return it by email.</p>
+            <p class="review-note" id="connectionStatus">Prepare submission opens a pre-filled Microsoft Form. Review and submit it there to complete your application.</p>
+            <p class="review-note">Your answers are included in the pre-filled link and may remain in browser history. If the new tab does not open, <a id="microsoftPrefillLink" href="#" target="_blank" rel="noopener noreferrer">open the pre-filled Microsoft Form</a>. Review the answers and press Microsoft Forms’ Submit button; notifications are sent only after that final submission. Any text entered for “Other” in the discovery question may need to be added in Microsoft Forms.</p>
             <fieldset class="declaration-list" style="border:0;padding:0;margin:1.6rem 0 0;min-width:0"><legend class="field-label" style="margin-bottom:0.8rem">Declaration</legend>
               <div class="choice-list">
                 <label class="choice"><input type="checkbox" name="decl_true"><span class="choice-text">I confirm that the information provided in this form is true and complete.</span></label>
@@ -492,10 +496,9 @@
         </form>
       </div>
 
-      <section class="microsoft-panel" id="microsoftView" aria-labelledby="microsoftTitle">
-        <div class="microsoft-head"><div><p class="eyebrow">Official application form</p><h2 id="microsoftTitle">Microsoft Forms</h2></div></div>
-        <p>Complete and submit your application here. Microsoft Forms stores the response and sends any notifications configured for the form.</p>
-        <iframe class="microsoft-frame" id="microsoftFrame" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oqRbrVd4oU6JXrPVIHoXT2AVsjpx24xFv6MDMcb1AUhUN0FRSjdCRkw5QlUwWkVTNVdSOTBFSlU4Ry4u&amp;embed=true" title="Heritage Summer School application in Microsoft Forms" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <section class="microsoft-panel" id="microsoftView" aria-labelledby="microsoftTitle" hidden>
+        <div class="microsoft-head"><div><p class="eyebrow">Official application form</p><h2 id="microsoftTitle">Microsoft Forms</h2></div><button class="btn btn-secondary btn-small" type="button" id="showCustomForm">Use the designed form</button></div>
+        <iframe class="microsoft-frame" id="microsoftFrame" title="Heritage Summer School application in Microsoft Forms" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         <p class="microsoft-fallback">If the form does not load here, <a id="microsoftOpenLink" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oqRbrVd4oU6JXrPVIHoXT2AVsjpx24xFv6MDMcb1AUhUN0FRSjdCRkw5QlUwWkVTNVdSOTBFSlU4Ry4u" target="_blank" rel="noopener noreferrer">open the application form directly</a>.</p>
       </section>
     </div>
@@ -506,8 +509,17 @@
       <div><p class="eyebrow on-dark">Heritage Management · 2027</p><h2>Bring your perspective to Athens.</h2><p>Application deadline: 30 April 2027<br>Programme dates: 1–10 July 2027 · Athens, Greece</p></div>
       <div class="footer-contact"><p>Questions about the programme or your application?</p><a href="mailto:heritage.summerschool@aueb.gr">heritage.summerschool@aueb.gr</a></div>
     </div>
-    <div class="shell footer-bottom"><span>AUEB + ABCI · International Summer School 2027</span></div>
+    <div class="shell footer-bottom"><span>AUEB + ABCI · International Summer School 2027</span><button class="text-btn" type="button" data-open-setup>Data connection & embedding setup</button></div>
   </footer>
+
+  <dialog id="setupDialog" aria-labelledby="setupTitle">
+    <div class="dialog-head"><div><h2 id="setupTitle">Microsoft Forms submission</h2><p>How your application is submitted.</p></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close details">×</button></div>
+    <div class="dialog-body">
+      <div class="setup-note">The designed page validates your answers and opens a Microsoft Forms link pre-filled with them. Review the answers and press <strong>Submit</strong> in Microsoft Forms to record the response and trigger any notifications configured there. Applicant answers are included in the pre-filled URL, so avoid using a shared device.</div>
+      <p class="setup-block">To send email alerts, the Microsoft Form owner must enable response notifications and make sure the intended recipients can receive them.</p>
+    </div>
+    <div class="dialog-actions"><button class="btn btn-secondary" type="button" data-close-dialog>Close</button></div>
+  </dialog>
 
   <dialog id="successDialog" aria-labelledby="successTitle">
     <div class="dialog-body success-panel">
@@ -523,11 +535,43 @@
     (function () {
       'use strict';
 
-      // Microsoft Forms is the sole application collection path.
+      // The form page retains its design and hands off a pre-filled response to Microsoft Forms.
       const DEFAULT_CONFIG = {
         endpoint: '',
         microsoftFormsUrl: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oqRbrVd4oU6JXrPVIHoXT2AVsjpx24xFv6MDMcb1AUhUN0FRSjdCRkw5QlUwWkVTNVdSOTBFSlU4Ry4u&embed=true',
-        useMicrosoft: true
+        useMicrosoft: false
+      };
+      const MICROSOFT_PREFILL_FIELD_IDS = {
+        family_name: 'r4750a308f8594a1886b3a3763e87706c',
+        given_names: 'rf0393a4d54dd4cfeb2137ba3675b8730',
+        date_of_birth: 'r728842a766f945f78d8935feb49b8b81',
+        gender: 'rb7549b2fb0b7400bb2eeab72fcee49c6',
+        nationality: 'rddb3f9456f33492d93349e78fd7ffa1e',
+        country_residence: 'r19a440e737b54f87a2fd234e505a7313',
+        city: 'rfb00dafd9e3b4f54a98ab203a52d6d2e',
+        email: 'r225ffa49787a4eb8a316890dc70e1f91',
+        phone: 'r05a268e680784f91900d7f9d69833fdf',
+        current_status: 'r8900da01a1b74d0b8e377e29be8f1c92',
+        institution: 'r3fc8d181d1224e7a802ba4ad3fa20204',
+        institution_country: 'r09da4821bb3d4545a6952c9cfc181114',
+        field_of_study: 'rb3c95fde29f54716b5332432c19df841',
+        year_of_study: 'r3ad95be90aac416fbccb4e982900f926',
+        prior_experience: 'ra629329c7ac8495abaacb05f59126e4d',
+        english_certificates: 'rb7fb487b7c9e4ec4a7dc2736084252a4',
+        eng_score: 'r1dc82622be504b3ab1f013b77cafbcd8',
+        eng_date: 'rae3ee21dbe894a28a44848bf098954bc',
+        motivation: 'r99e540c072054d08b68fbcbe51f3cb40',
+        capstones: 'rddb53be01ab24f4c800e868d87e00008',
+        skills_interests: 'r4d8b269032dc4a50a9186ff07ec14b97',
+        dietary: 'r0b540074e95e475eb39eb74509b725ba',
+        special_needs: 'r87071eff9cb447ca86328c11b290c2c2',
+        emergency_name: 'r0ba41900f59b4192a7ec74bd670dd87e',
+        emergency_relation: 'r0a09ac4e99bc4619b783f08ccc51a038',
+        emergency_phone: 'rfac9e7d334c449da94462cf4ef42315b',
+        heard_about: 'r1196103341a2483d96a5773a4b967074',
+        declarations: 'r8116ca87e40a426dab24bd98cdd60f3e',
+        signature: 'r4e8a6a39ccc049428201f831f67fa0c0',
+        sign_date: 'rb5f499e51a454c76bfd9fe3c485f53ea'
       };
       const PROGRAMME = 'Heritage Management International Summer School 2027';
       const DRAFT_KEY = 'heritageSummerSchool2027.draft';
@@ -537,6 +581,7 @@
       const requiredFields = Array.from(form.querySelectorAll('[required]'));
       const sections = Array.from(form.querySelectorAll('.form-section'));
       const stepLinks = Array.from(document.querySelectorAll('.step-link'));
+      const setupDialog = document.getElementById('setupDialog');
       const successDialog = document.getElementById('successDialog');
       const toast = document.getElementById('toast');
       let currentStep = 1;
@@ -868,7 +913,9 @@
       function updateConnectionCopy() {
         document.getElementById('connectionStatus').textContent = config.endpoint
           ? 'Online collection is connected. Submitting sends this application to the configured secure endpoint.'
-          : 'No online connection configured. You can prepare your application and return it by email.';
+          : config.microsoftFormsUrl
+            ? 'Prepare submission opens a pre-filled Microsoft Form. Review and submit it there to complete your application.'
+            : 'No online connection configured. You can prepare your application and return it by email.';
         document.getElementById('submitButton').innerHTML = config.endpoint
           ? 'Submit application <span aria-hidden="true">→</span>'
           : 'Prepare submission <span aria-hidden="true">→</span>';
@@ -877,6 +924,54 @@
       function microsoftResponseUrl() {
         const url = new URL(config.microsoftFormsUrl);
         url.searchParams.delete('embed');
+        return url.href;
+      }
+
+      function microsoftDateValue(value) {
+        const match = value.match(/^(\d{2})\s*\/\s*(\d{2})\s*\/\s*(\d{4})$/);
+        return match ? match[3] + '-' + match[2] + '-' + match[1] : value;
+      }
+
+      function buildMicrosoftPrefillUrl(data) {
+        const english = selectedLabels(['eng_cambridge', 'eng_ielts', 'eng_toefl', 'eng_other', 'eng_interview'], {
+          eng_cambridge: 'Cambridge B2 (FCE): Grade C or above',
+          eng_ielts: 'IELTS Academic: 5.5 or above',
+          eng_toefl: 'TOEFL iBT: 72 or above (or equivalent on the updated scale)',
+          eng_other: 'Other certificate or evidence of B2 level: Please specify below',
+          eng_interview: 'I do not hold a certificate: I request a short interview to confirm my level'
+        });
+        const capstones = selectedLabels(['cap_1', 'cap_2', 'cap_3', 'cap_4', 'cap_5'], {
+          cap_1: 'Project 1: Attracting international visitors to a local museum',
+          cap_2: 'Project 2: Promotion and international visibility of a heritage site',
+          cap_3: 'Project 3: Sustainable preservation of an archaeological site',
+          cap_4: 'Project 4: Innovative business model for a heritage organisation',
+          cap_5: 'Project 5: Engaging younger audiences through digital innovation'
+        });
+        const declarations = selectedLabels(['decl_true', 'decl_data', 'decl_terms'], {
+          decl_true: 'I confirm that the information provided in this form is true and complete.',
+          decl_data: 'I consent to my personal data being processed for the purpose of assessing this application.',
+          decl_terms: 'I understand that the final timetable and accommodation details will be shared with admitted students.'
+        });
+        const values = Object.assign({}, data, {
+          date_of_birth: microsoftDateValue(data.date_of_birth),
+          eng_date: microsoftDateValue(data.eng_date),
+          sign_date: microsoftDateValue(data.sign_date),
+          english_certificates: english,
+          capstones: capstones,
+          declarations: declarations
+        });
+        const jsonFields = ['date_of_birth', 'current_status', 'eng_date', 'heard_about', 'sign_date'];
+        const multiSelectFields = ['english_certificates', 'capstones', 'declarations'];
+        const url = new URL(microsoftResponseUrl());
+        Object.keys(MICROSOFT_PREFILL_FIELD_IDS).forEach(function (name) {
+          const value = values[name] == null ? '' : values[name];
+          const encoded = multiSelectFields.indexOf(name) !== -1
+            ? JSON.stringify(JSON.stringify(value))
+            : jsonFields.indexOf(name) !== -1
+              ? JSON.stringify(value)
+              : String(value);
+          url.searchParams.set(MICROSOFT_PREFILL_FIELD_IDS[name], encoded);
+        });
         return url.href;
       }
 
@@ -919,6 +1014,10 @@
         }
         updateConnectionCopy();
       }
+
+      document.querySelectorAll('[data-open-setup]').forEach(function (button) {
+        button.addEventListener('click', function () { setupDialog.showModal(); });
+      });
 
       function handleFormUpdate(event) {
         const field = event.target;
@@ -969,6 +1068,12 @@
         saveDraft(false);
         updateReview();
         if (config.endpoint) await submitToEndpoint();
+        else if (config.microsoftFormsUrl) {
+          const prefilledUrl = buildMicrosoftPrefillUrl(serialiseForm());
+          document.getElementById('microsoftPrefillLink').href = prefilledUrl;
+          window.open(prefilledUrl, '_blank', 'noopener,noreferrer');
+          showToast('Your answers are pre-filled in Microsoft Forms. Review them and press Submit there to complete your application.');
+        }
         else setSuccessMode('ready');
       });
 
