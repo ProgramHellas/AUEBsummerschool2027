@@ -467,8 +467,7 @@
             </div>
             <h3 class="subsection-title">Discovery</h3>
             <div class="field-grid">
-              <div class="field"><label for="heard_about">How did you hear about the summer school? <span class="optional">Optional</span></label><select id="heard_about" name="heard_about"><option value="">Select...</option><option>My university/international office</option><option>Education organization</option><option>Social media - IG</option><option>Social media - RedNote</option><option>Other social media</option><option>Website</option><option>Friend or teacher</option><option>Other</option></select></div>
-              <div class="field" id="heardOtherWrap" hidden><label for="heard_about_other">If other, please specify <span class="optional">Optional</span></label><input id="heard_about_other" name="heard_about_other" type="text"></div>
+              <div class="field"><label for="heard_about">How did you hear about the summer school? <span class="optional">Optional</span></label><select id="heard_about" name="heard_about"><option value="">Select...</option><option>My university/international office</option><option>Education organization</option><option>Social media - IG</option><option>Social media - RedNote</option><option>Other social media</option><option>Website</option><option>Friend or teacher</option></select></div>
             </div>
             <div class="form-actions"><button class="btn btn-ghost" type="button" data-back>← Back</button><div class="right"><button class="btn btn-primary" type="button" data-next>Continue to declaration <span aria-hidden="true">→</span></button></div></div>
           </section>
@@ -478,7 +477,7 @@
             <div class="review-banner"><strong>Almost there.</strong> Use the section buttons on the left to revisit any answer before submitting.</div>
             <div class="review-grid" id="reviewSummary" aria-label="Application summary"></div>
             <p class="review-note" id="connectionStatus">Prepare submission opens a pre-filled Microsoft Form. Review and submit it there to complete your application.</p>
-            <p class="review-note">Your answers are included in the pre-filled link and may remain in browser history. If the new tab does not open, <a id="microsoftPrefillLink" href="#" target="_blank" rel="noopener noreferrer">open the pre-filled Microsoft Form</a>. Review the answers and press Microsoft Forms’ Submit button; notifications are sent only after that final submission. Any text entered for “Other” in the discovery question may need to be added in Microsoft Forms.</p>
+            <p class="review-note">Your answers are included in the pre-filled link and may remain in browser history. If the new tab does not open, <a id="microsoftPrefillLink" href="#" target="_blank" rel="noopener noreferrer">open the pre-filled Microsoft Form</a>. Review the answers and press Microsoft Forms’ Submit button; notifications are sent only after that final submission.</p>
             <fieldset class="declaration-list" style="border:0;padding:0;margin:1.6rem 0 0;min-width:0"><legend class="field-label" style="margin-bottom:0.8rem">Declaration</legend>
               <div class="choice-list">
                 <label class="choice"><input type="checkbox" name="decl_true"><span class="choice-text">I confirm that the information provided in this form is true and complete.</span></label>
@@ -782,13 +781,6 @@
         counter.classList.toggle('good', count >= 150 && count <= 250);
       }
 
-      function updateConditionalFields() {
-        const other = document.getElementById('heard_about').value === 'Other';
-        const otherWrap = document.getElementById('heardOtherWrap');
-        otherWrap.hidden = !other;
-        if (!other) document.getElementById('heard_about_other').value = '';
-      }
-
       function showStep(step, scroll) {
         currentStep = Math.max(1, Math.min(6, step));
         sections.forEach(function (section) { section.hidden = Number(section.dataset.step) !== currentStep; });
@@ -1023,7 +1015,6 @@
         const field = event.target;
         if (field.name) clearValidation(field);
         if (field.name === 'motivation') updateWordCount();
-        if (field.name === 'heard_about') updateConditionalFields();
         if (currentStep === 6) updateReview();
         updateProgress();
         scheduleSave();
@@ -1089,7 +1080,6 @@
         fields.forEach(clearValidation);
         try { window.localStorage.removeItem(DRAFT_KEY); window.localStorage.removeItem(ID_KEY); } catch (error) { /* Storage may be unavailable. */ }
         getApplicationId();
-        updateConditionalFields();
         updateWordCount();
         updateProgress();
         showStep(1, true);
@@ -1099,7 +1089,6 @@
       window.addEventListener('pagehide', function () { saveDraft(false); });
 
       restoreDraft();
-      updateConditionalFields();
       updateWordCount();
       updateProgress();
       applyConfig();
