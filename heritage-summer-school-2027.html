@@ -964,7 +964,8 @@
               : String(value);
           url.searchParams.set(MICROSOFT_PREFILL_FIELD_IDS[name], encoded);
         });
-        return url.href;
+        // Match Microsoft-generated links, which encode spaces as %20 rather than +.
+        return url.href.replace(/\+/g, '%20');
       }
 
       async function submitToEndpoint() {
