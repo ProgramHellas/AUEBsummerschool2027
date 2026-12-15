@@ -304,9 +304,6 @@
       </a>
       <div class="nav-actions">
         <span class="open-badge">Applications open</span>
-        <button class="btn btn-outline-light btn-small" type="button" data-open-setup aria-label="Open data connection settings">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg><span>Data connection</span>
-        </button>
       </div>
     </div>
   </header>
@@ -355,10 +352,10 @@
     </section>
 
     <div class="intro-strip">
-      <div class="shell"><p><strong>Your next chapter starts here.</strong> Complete all fields marked * and review your application before submitting.</p><a href="mailto:heritage.summerschool@aueb.gr">heritage.summerschool@aueb.gr</a></div>
+      <div class="shell"><p><strong>Your next chapter starts here.</strong> Complete and submit the Microsoft Form below to send your application.</p><a href="mailto:heritage.summerschool@aueb.gr">heritage.summerschool@aueb.gr</a></div>
     </div>
 
-    <div class="shell workspace" id="application">
+    <div class="shell workspace ms-mode" id="application">
       <aside class="sidebar" aria-label="Application progress">
         <div class="progress-card">
           <div class="progress-top">
@@ -383,7 +380,7 @@
         </div>
       </aside>
 
-      <div class="form-column" id="customFormView">
+      <div class="form-column" id="customFormView" hidden>
         <div class="print-only"><h1>Heritage Management International Summer School 2027</h1><p>Application Form · Athens, Greece · 1–10 July 2027 · Fee 1,500 EUR</p></div>
         <div class="form-heading">
           <p class="eyebrow">Application form · 2027</p>
@@ -478,7 +475,6 @@
             <div class="review-banner"><strong>Almost there.</strong> Use the section buttons on the left to revisit any answer before submitting.</div>
             <div class="review-grid" id="reviewSummary" aria-label="Application summary"></div>
             <p class="review-note" id="connectionStatus">No online connection configured. You can prepare your application and return it by email.</p>
-            <p class="review-note" id="microsoftHandoffNote" hidden>Continue opens Microsoft Forms in a new tab. Answers entered on this page are saved only in this browser and are not transferred; complete and submit the Microsoft Form there. <a id="microsoftHandoffLink" href="#" target="_blank" rel="noopener noreferrer">Open the Microsoft Form</a>.</p>
             <fieldset class="declaration-list" style="border:0;padding:0;margin:1.6rem 0 0;min-width:0"><legend class="field-label" style="margin-bottom:0.8rem">Declaration</legend>
               <div class="choice-list">
                 <label class="choice"><input type="checkbox" name="decl_true"><span class="choice-text">I confirm that the information provided in this form is true and complete.</span></label>
@@ -496,9 +492,10 @@
         </form>
       </div>
 
-      <section class="microsoft-panel" id="microsoftView" aria-labelledby="microsoftTitle" hidden>
-        <div class="microsoft-head"><div><p class="eyebrow">Connected application</p><h2 id="microsoftTitle">Microsoft Forms</h2></div><button class="btn btn-secondary btn-small" type="button" id="showCustomForm">Use the designed form</button></div>
-        <iframe class="microsoft-frame" id="microsoftFrame" title="Heritage Summer School application in Microsoft Forms" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <section class="microsoft-panel" id="microsoftView" aria-labelledby="microsoftTitle">
+        <div class="microsoft-head"><div><p class="eyebrow">Official application form</p><h2 id="microsoftTitle">Microsoft Forms</h2></div></div>
+        <p>Complete and submit your application here. Microsoft Forms stores the response and sends any notifications configured for the form.</p>
+        <iframe class="microsoft-frame" id="microsoftFrame" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oqRbrVd4oU6JXrPVIHoXT2AVsjpx24xFv6MDMcb1AUhUN0FRSjdCRkw5QlUwWkVTNVdSOTBFSlU4Ry4u&amp;embed=true" title="Heritage Summer School application in Microsoft Forms" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         <p class="microsoft-fallback">If the form does not load here, <a id="microsoftOpenLink" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oqRbrVd4oU6JXrPVIHoXT2AVsjpx24xFv6MDMcb1AUhUN0FRSjdCRkw5QlUwWkVTNVdSOTBFSlU4Ry4u" target="_blank" rel="noopener noreferrer">open the application form directly</a>.</p>
       </section>
     </div>
@@ -509,28 +506,8 @@
       <div><p class="eyebrow on-dark">Heritage Management · 2027</p><h2>Bring your perspective to Athens.</h2><p>Application deadline: 30 April 2027<br>Programme dates: 1–10 July 2027 · Athens, Greece</p></div>
       <div class="footer-contact"><p>Questions about the programme or your application?</p><a href="mailto:heritage.summerschool@aueb.gr">heritage.summerschool@aueb.gr</a></div>
     </div>
-    <div class="shell footer-bottom"><span>AUEB + ABCI · International Summer School 2027</span><button class="text-btn" type="button" data-open-setup>Data connection & embedding setup</button></div>
+    <div class="shell footer-bottom"><span>AUEB + ABCI · International Summer School 2027</span></div>
   </footer>
-
-  <dialog id="setupDialog" aria-labelledby="setupTitle">
-    <div class="dialog-head"><div><h2 id="setupTitle">Connect your application</h2><p>Optional publisher settings for online collection and Microsoft Forms.</p></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close settings">×</button></div>
-    <div class="dialog-body">
-      <div class="setup-block">
-        <h3>Option 1 · Send this form to a database</h3>
-        <p>Use a Power Automate flow with a “When an HTTP request is received” trigger, then map the JSON fields to Excel, SharePoint, Dataverse, or another service.</p>
-        <ol><li>Create and save the flow, then copy its HTTP POST URL.</li><li>Paste the URL below and save. Submit a test response.</li><li>Ensure the endpoint accepts JSON and permits cross-origin requests from the page’s host.</li></ol>
-        <label for="webhookUrl">Power Automate / webhook URL</label><input id="webhookUrl" type="url" inputmode="url" placeholder="https://...">
-      </div>
-      <div class="setup-block">
-        <h3>Option 2 · Embed a Microsoft Form</h3>
-        <p>In Microsoft Forms, open your form and choose <strong>Collect responses → Embed</strong>. Copy the URL from the iframe’s <strong>src</strong> attribute. Responses are stored by Microsoft Forms; configure response email notifications in the form’s Microsoft Forms settings.</p>
-        <label for="microsoftUrl">Microsoft Forms embed URL</label><input id="microsoftUrl" type="url" inputmode="url" placeholder="https://forms.office.com/...">
-        <label class="choice" style="margin-top:0.75rem"><input id="useMicrosoft" type="checkbox"><span class="choice-text">Display the Microsoft Form instead of this designed form</span></label>
-      </div>
-      <div class="setup-note"><strong>For publishers:</strong> settings saved here apply only to this browser. To distribute a preconfigured copy, edit <strong>DEFAULT_CONFIG</strong> near the end of this HTML file. To place this page on another website, host the file and use a standard responsive iframe. Avoid exposing unrestricted secret endpoints in a public file.</div>
-    </div>
-    <div class="dialog-actions"><button class="btn btn-ghost btn-small" type="button" id="resetConnection">Reset connection</button><button class="btn btn-secondary" type="button" data-close-dialog>Cancel</button><button class="btn btn-primary" type="button" id="saveConnection">Save connection</button></div>
-  </dialog>
 
   <dialog id="successDialog" aria-labelledby="successTitle">
     <div class="dialog-body success-panel">
@@ -546,7 +523,7 @@
     (function () {
       'use strict';
 
-      // Publishers can preconfigure this file by replacing the empty values below.
+      // Microsoft Forms is the sole application collection path.
       const DEFAULT_CONFIG = {
         endpoint: '',
         microsoftFormsUrl: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oqRbrVd4oU6JXrPVIHoXT2AVsjpx24xFv6MDMcb1AUhUN0FRSjdCRkw5QlUwWkVTNVdSOTBFSlU4Ry4u&embed=true',
@@ -554,20 +531,17 @@
       };
       const PROGRAMME = 'Heritage Management International Summer School 2027';
       const DRAFT_KEY = 'heritageSummerSchool2027.draft';
-      const CONFIG_KEY = 'heritageSummerSchool2027.connection';
       const ID_KEY = 'heritageSummerSchool2027.applicationId';
       const form = document.getElementById('applicationForm');
       const fields = Array.from(form.elements).filter(function (el) { return el.name; });
       const requiredFields = Array.from(form.querySelectorAll('[required]'));
       const sections = Array.from(form.querySelectorAll('.form-section'));
       const stepLinks = Array.from(document.querySelectorAll('.step-link'));
-      const setupDialog = document.getElementById('setupDialog');
       const successDialog = document.getElementById('successDialog');
       const toast = document.getElementById('toast');
       let currentStep = 1;
       let saveTimer;
       let toastTimer;
-      let customOverride = false;
       let config = loadConfig();
 
       function showToast(message, isError) {
@@ -606,9 +580,7 @@
       }
 
       function loadConfig() {
-        const saved = safeStorageGet(CONFIG_KEY);
-        if (!saved) return sanitiseConfig(DEFAULT_CONFIG);
-        try { return sanitiseConfig(JSON.parse(saved)); } catch (error) { return sanitiseConfig(DEFAULT_CONFIG); }
+        return sanitiseConfig(DEFAULT_CONFIG);
       }
 
       function getApplicationId() {
@@ -894,19 +866,12 @@
       }
 
       function updateConnectionCopy() {
-        const microsoftHandoffAvailable = Boolean(config.microsoftFormsUrl && !config.endpoint);
         document.getElementById('connectionStatus').textContent = config.endpoint
           ? 'Online collection is connected. Submitting sends this application to the configured secure endpoint.'
-          : microsoftHandoffAvailable
-            ? 'Continue to Microsoft Forms to submit your application.'
-            : 'No online connection configured. You can prepare your application and return it by email.';
-        document.getElementById('microsoftHandoffNote').hidden = !microsoftHandoffAvailable;
-        if (microsoftHandoffAvailable) document.getElementById('microsoftHandoffLink').href = microsoftResponseUrl();
+          : 'No online connection configured. You can prepare your application and return it by email.';
         document.getElementById('submitButton').innerHTML = config.endpoint
           ? 'Submit application <span aria-hidden="true">→</span>'
-          : microsoftHandoffAvailable
-            ? 'Continue to Microsoft Forms <span aria-hidden="true">→</span>'
-            : 'Prepare submission <span aria-hidden="true">→</span>';
+          : 'Prepare submission <span aria-hidden="true">→</span>';
       }
 
       function microsoftResponseUrl() {
@@ -943,7 +908,7 @@
       }
 
       function applyConfig() {
-        const microsoftMode = Boolean(config.useMicrosoft && config.microsoftFormsUrl && !customOverride);
+        const microsoftMode = Boolean(config.useMicrosoft && config.microsoftFormsUrl);
         document.getElementById('customFormView').hidden = microsoftMode;
         document.getElementById('microsoftView').hidden = !microsoftMode;
         document.querySelector('.workspace').classList.toggle('ms-mode', microsoftMode);
@@ -953,48 +918,6 @@
           document.getElementById('microsoftOpenLink').href = microsoftResponseUrl();
         }
         updateConnectionCopy();
-      }
-
-      function openSetup() {
-        document.getElementById('webhookUrl').value = config.endpoint;
-        document.getElementById('microsoftUrl').value = config.microsoftFormsUrl;
-        document.getElementById('useMicrosoft').checked = config.useMicrosoft;
-        setupDialog.showModal();
-      }
-
-      function saveConnection() {
-        const webhookInput = document.getElementById('webhookUrl');
-        const microsoftInput = document.getElementById('microsoftUrl');
-        webhookInput.setCustomValidity('');
-        microsoftInput.setCustomValidity('');
-        let endpoint;
-        let microsoftFormsUrl;
-        try {
-          endpoint = validHttpsUrl(webhookInput.value.trim());
-        } catch (error) {
-          webhookInput.setCustomValidity(error.message);
-          webhookInput.reportValidity();
-          return;
-        }
-        try {
-          microsoftFormsUrl = validHttpsUrl(microsoftInput.value.trim(), ['forms.office.com', 'forms.microsoft.com', 'forms.cloud.microsoft']);
-        } catch (error) {
-          microsoftInput.setCustomValidity(error.message);
-          microsoftInput.reportValidity();
-          return;
-        }
-        const next = { endpoint: endpoint, microsoftFormsUrl: microsoftFormsUrl, useMicrosoft: document.getElementById('useMicrosoft').checked };
-        if (next.useMicrosoft && !next.microsoftFormsUrl) {
-          microsoftInput.setCustomValidity('Enter a Microsoft Forms embed URL or turn off Microsoft Forms display.');
-          microsoftInput.reportValidity();
-          return;
-        }
-        config = sanitiseConfig(next);
-        const stored = safeStorageSet(CONFIG_KEY, JSON.stringify(config));
-        customOverride = false;
-        applyConfig();
-        setupDialog.close();
-        showToast(stored ? 'Connection settings saved in this browser.' : 'Settings applied, but this browser could not store them for your next visit.', !stored);
       }
 
       function handleFormUpdate(event) {
@@ -1007,7 +930,6 @@
         scheduleSave();
       }
 
-      document.querySelectorAll('[data-open-setup]').forEach(function (button) { button.addEventListener('click', openSetup); });
       document.querySelectorAll('[data-close-dialog]').forEach(function (button) {
         button.addEventListener('click', function () { button.closest('dialog').close(); });
       });
@@ -1047,10 +969,6 @@
         saveDraft(false);
         updateReview();
         if (config.endpoint) await submitToEndpoint();
-        else if (config.microsoftFormsUrl) {
-          window.open(microsoftResponseUrl(), '_blank', 'noopener,noreferrer');
-          showToast('Continue in Microsoft Forms and submit your application there. Answers from this page were not transferred.');
-        }
         else setSuccessMode('ready');
       });
 
@@ -1060,23 +978,6 @@
       document.getElementById('printForm').addEventListener('click', printApplication);
       document.getElementById('successDownloadJson').addEventListener('click', exportJSON);
       document.getElementById('successPrint').addEventListener('click', printApplication);
-      document.getElementById('saveConnection').addEventListener('click', saveConnection);
-      document.getElementById('resetConnection').addEventListener('click', function () {
-        config = { endpoint: '', microsoftFormsUrl: '', useMicrosoft: false };
-        safeStorageSet(CONFIG_KEY, JSON.stringify(config));
-        customOverride = false;
-        applyConfig();
-        setupDialog.close();
-        showToast('Connection reset. The designed form will prepare applications for email.');
-      });
-      document.getElementById('showCustomForm').addEventListener('click', function () {
-        customOverride = true;
-        applyConfig();
-        showStep(currentStep, true);
-      });
-      ['webhookUrl', 'microsoftUrl'].forEach(function (id) {
-        document.getElementById(id).addEventListener('input', function (event) { event.target.setCustomValidity(''); });
-      });
       document.getElementById('clearDraft').addEventListener('click', function () {
         if (!window.confirm('Clear every answer and remove the saved draft from this browser? This cannot be undone.')) return;
         form.reset();
